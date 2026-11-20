@@ -1,17 +1,17 @@
 {
-  "name": "biz-shop-agent",
-  "version": "1.0.0",
+  "name": "vyapaarsetu",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "node server.js",
-    "test": "node --test app/*.test.js whatsapp/*.test.js twilio/*.test.js",
+    "test": "node --test app/*.test.js server/*.test.js whatsapp/*.test.js twilio/*.test.js",
     "whatsapp": "node whatsapp/server.js",
     "twilio": "node twilio/server.js",
     "build": "node scripts/build-static.mjs"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
   },
   "dependencies": {
     "twilio": "^6.3.0"

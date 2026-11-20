@@ -24,3 +24,7 @@ Thumbs.db
 .idea/
 .vscode/*
 !.vscode/extensions.json
+
+# Local agent state and design scratch
+.data/
+.superdesign/tmp/

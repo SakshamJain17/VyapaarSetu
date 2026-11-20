@@ -1,0 +1,4 @@
+id,name,supplier,cost,stock,daily_demand,pack,lead_days,expiry,aliases,category
+atta,Aashirvaad atta 5 kg,Sharma Distributors,245.00,8,5,6,2,2027-04-30,atta|aata|आटा,Staples
+salt,Tata salt 1 kg,Sharma Distributors,22.00,36,4,12,2,2027-06-30,salt|namak|नमक,Staples
+milk,UHT milk 1 L,Metro Foods,56.00,9,5,6,1,2027-01-31,milk|doodh|दूध,Dairy
