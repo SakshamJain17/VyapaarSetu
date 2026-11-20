@@ -25,7 +25,7 @@ The current project directly addresses kirana stock shortages, excess/expiring s
 - Add a model-driven tool workflow if required for the final agentic-AI category; current autonomy is deterministic monitoring and drafting.
 - Implement partial and per-batch receipts, supplier cost confirmations and better demand-history capture.
 - Decide the hosting/data architecture before public multi-user access. Current storage is for one local server process.
-- GitHub upload requires the authenticated account to authorize workflow-file uploads. A successful local build does not mean a successful remote push or deployment.
+- Source is uploaded to SakshamJain17/GAVS on main and cloud quality checks pass. This is source publication, not a hosted deployment.
 
 ## AgentX
 

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtemp,rm} from 'node:fs/promises';
+import {mkdtemp,rm,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {createStore} from './store.js';
@@ -23,4 +23,15 @@ test('HTTP flow scans, approves and receives, blocks foreign origins and hides f
  assert.equal((await fetch(base+'/api/state',{headers:{Origin:'https://untrusted.example'}})).status,403);
  assert.equal((await fetch(base+'/.data/inventory.json')).status,404);assert.equal((await fetch(base+'/server/store.js')).status,404);
  const ask=await fetch(base+'/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:'milk stock'})}).then(r=>r.json());assert.match(ask.answer,/UHT milk/);
+});
+
+test('backup restores durable request IDs and no-op scans do not invalidate owner review',async t=>{
+ const dir=await mkdtemp(join(tmpdir(),'vyapaar-backup-'));t.after(()=>rm(dir,{recursive:true,force:true}));
+ const file=join(dir,'state.json'),store=await createStore(file);const before=await store.read();
+ const scanned=await store.scan();assert.equal(scanned.revision,before.revision);
+ const action={type:'sale',productId:'milk',quantity:1};await store.mutate(action,scanned.revision,'backup-sale-0001');
+ const backup=await store.backup();assert.ok(backup.requests.some(r=>r.key==='backup-sale-0001'));
+ const restoredFile=join(dir,'restored.json');await writeFile(restoredFile,JSON.stringify(backup));
+ const restored=await createStore(restoredFile);const result=await restored.mutate(action,scanned.revision,'backup-sale-0001');
+ assert.equal(result.products.find(p=>p.id==='milk').available,8);
 });
