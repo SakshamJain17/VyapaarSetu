@@ -10,6 +10,7 @@ export async function createStore(file){
  function serial(fn){const result=queue.then(fn);queue=result.catch(()=>{});return result}
  return {
   read:()=>serial(()=>snapshot(structuredClone(state))),
+  backup:()=>serial(()=>structuredClone(state)),
   mutate:(action,revision,key)=>serial(async()=>{
    check(typeof key==='string'&&/^[\w-]{8,100}$/.test(key),'A valid request ID is required.');const fingerprint=createHash('sha256').update(JSON.stringify(action)).digest('hex');const old=state.requests.find(r=>r.key===key);
    if(old){check(old.fingerprint===fingerprint,'Request ID was already used for a different action.',409);return snapshot(structuredClone(state))}

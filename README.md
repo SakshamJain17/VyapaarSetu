@@ -1,63 +1,73 @@
-# BIz — GAVS development
+# VyapaarSetu
 
-This repository continues the existing BIz prototype for **GAVS PS 5.1: kirana inventory and working capital**, with an intended AgentX Challenge 2 seller mode. The competition features are not implemented yet. See [readiness assessment and development plan](docs/GAVS-READINESS.md). The linked deployment below is the earlier BIz demonstration, not a deployment of this repository.
+**The right stock. Every rupee considered. The final call is yours.**
 
+VyapaarSetu is a standalone GAVS project built on the full BIz codebase. Its focus is **PS 5.1: kiranas tying up cash in dead stock while running out of what sells**. The original code and Git history are preserved; the new entry point is a scroll-led introduction and a connected kirana workspace.
 
-**Your business. Unblurred.**
+## Run
 
-BIz is a conversational business companion for Indian shop and café owners. Ask a question in English, Hindi or Hinglish and explore sales, cash, inventory, receivables and café operations in a simple chat. BIz combines specialist calculations with an AI-written explanation, so an owner can see both the answer and the figures behind it.
-
-[**Open BIz**](https://biz-meltado-assistant.vercel.app/) · [**Watch the demo video**](https://biz-meltado-assistant.vercel.app/biz-demo.mp4) · [Agent reference](docs/AGENT-REFERENCE.md)
-
-> The Meltado café is an independent **simulation**. Sales, staff, expenses and operations are fictional. Selected public menu prices are a snapshot, not a complete or current menu. BIz is not connected to Meltado or endorsed by it.
-
-## Try it
-
-1. Open the [chat](https://biz-meltado-assistant.vercel.app/). AI responses are available automatically.
-2. Try “Cash aur UPI mein kya difference hai?”, “Milk stock kab khatam hoga?” or ask a follow-up. BIz shows the model's response and the calculations it used. Message tone is an estimate of the current message, not a diagnosis.
-3. Choose **Upload document** to analyse a CSV, text file or text-based PDF, or **Dashboard** for the fictional café's trends, decisions and agent activity.
-4. Review a suggested message and simulate sending it. **No real messages, orders or payments are sent.**
-
-## How it works
-
-A rule-based chat orchestrator routes supported questions to deterministic sales, cash, stock, receivables, staff, menu and finance specialists. Those specialists calculate figures and supply evidence; the model does not independently call them as tools. An Inception Mercury model receives the question, recent chat and relevant calculated evidence and writes a contextual response with a coarse sentiment estimate. It does not perform actions. If the model cannot respond, the interface identifies the fallback and shows the local calculation instead. Model explanations can still be wrong; check the figures and assumptions.
-
-The dashboard and ordinary chat use the illustrative Meltado dataset. CSV analysis is a separate path and does not update the dashboard. Voice input and output depend on the browser; audio may be processed by the browser's provider. WhatsApp adapters are experimental and not connected to this deployment.
-
-## Analyse a document
-
-Choose **Upload document** and select a CSV, TXT, Markdown or text-based PDF under 2 MB. BIz extracts up to the first 20 PDF pages and first 12,000 characters, sends that text to Inception for analysis, and keeps the document active for follow-up questions. Remove it using the upload dialog to return to the Meltado simulation. The dashboard is not updated by uploads.
-
-A CSV with an `amount` column also gets an exact rupee calculation; other CSV formats are still analysed by AI. Confirm any generated figures and conclusions against the source. Scanned PDFs, OCR and Excel are not supported. PDF text extraction uses PDF.js loaded from a public CDN. Do not upload sensitive information you are not comfortable sending to Inception.
-
-## Run locally
-
-Requires Node.js 18 or newer:
+Requires **Node.js 22+**:
 
 ```sh
-npm install
+npm ci --ignore-scripts
 npm run dev
 ```
 
-Open [localhost:4173](http://localhost:4173/) for chat or [the dashboard](http://localhost:4173/dashboard.html). The local server forwards chat requests to the hosted BIz endpoint; if it is unavailable, the app uses the local rule-based demo. Demo changes and activity stay in the current browser.
+Open http://localhost:4173 for the introduction, or http://localhost:4173/workspace.html for the working product. The server binds to loopback. No API key is needed for the stock workspace.
 
 ```sh
-npm test       # calculation, routing, API and adapter checks
-npm run build  # create static assets in dist/
+npm test
+npm run build
 ```
 
-The Vercel deployment also needs the `api/` functions and sensitive `INCEPTION_API_KEY` environment variable. Never commit secrets. The public demo has no user authentication or durable rate limiting; restrict access before using it beyond the demonstration.
+The build exports static frontend assets only. **The workspace requires the Node server and durable local storage. Uploading dist/ to a static host does not deploy its API or monitor.** Do not run multiple server processes against the same data file.
 
-## Data, privacy and limitations
+## Working flow
 
-- The café's inventory, sales volumes, costs, staff, customers and actions are invented. Menu prices come from a limited [public menu snapshot](https://www.zomato.com/ncr/meltado-1-karkardooma-new-delhi/order), accessed 18 November 2026.
-- Questions, recent chat and relevant evidence are sent to Inception. Avoid entering sensitive information you don't want sent to the model provider.
-- Sentiment estimates are fallible, especially for short, mixed-language messages. They should not be used to judge staff, customers or mental health.
-- The prototype has no production-grade user authentication, persistent multi-user database, live accounting integration, WhatsApp delivery, or real-world action execution. Do not rely on it for financial decisions without checking the source records.
+1. The server initializes a clearly labelled illustrative kirana inventory and scans immediately.
+2. A deterministic monitor checks stock every 60 seconds while the server is running. Sales, receipts, imports and budget changes also trigger replanning.
+3. It flags low stock, expiry and slow stock; expired batches are excluded from sellable quantities.
+4. It prepares supplier purchase drafts within the owner's remaining purchase envelope. Quantities respect pack sizes, expected daily demand, lead time and approved purchases on order.
+5. The owner reviews a draft and approves or rejects it. Approval reserves budget; it does not send a supplier order or payment.
+6. The owner records a full receipt and expiry date. Stock updates once, and the purchase history remains visible.
+7. Sales consume the earliest sellable expiry first. The local English/Hindi/Hinglish calculation assistant answers product, expiry and budget questions from these same records.
 
-## Project map
+This is **bounded autonomous monitoring and drafting**, implemented in deterministic software. It is not a language-model planner, a learned forecast, or autonomous purchasing. Final purchasing authority stays with the owner, as GAVS PS 5.1 requires.
 
-- `app/` — chat, dashboard, business calculations and document analysis.
-- `api/` — Inception chat and intent endpoints for Vercel.
-- `docs/` — agent reference and example CSV.
-- `whatsapp/` and `twilio/` — experimental messaging adapters.
+## Import your inventory
+
+Use [the example CSV](docs/sample-inventory.csv). The workspace previews and validates imports, then requires confirmation before replacing inventory. Receive or cancel approved orders first.
+
+Required columns:
+
+```text
+id,name,supplier,cost,stock,daily_demand,pack,lead_days,expiry
+```
+
+Optional: aliases (pipe-separated) and category. Cost is rupees with up to two decimal places. Quantities, demand, packs and lead times are whole numbers; a unit is a retail pack, not a fraction of a kilogram. Expiry uses YYYY-MM-DD. Imports support 1–500 products under 2 MB, one opening batch per product. Costs and daily demand are owner-supplied inputs, not independently verified facts.
+
+## Persistence and boundaries
+
+Records are stored in .data/inventory.json, ignored by Git. Override its location with VYAPAAR_DATA_FILE; set PORT to change the local port. Writes are serialized within one server process and replace the file atomically. Revision checks prevent stale approvals. Request IDs prevent duplicate retries across restarts. The latest 500 activity events are shown/retained; order history and request IDs remain in the store.
+
+Use Export backup for a complete JSON backup. To restore, stop the server, preserve the existing data file, replace it with the exported JSON and restart. Backups contain business records; keep them private. Do not edit the store while the server is running.
+
+The purchase budget is an owner-defined cumulative envelope: approved and received purchases both count against it; cancelling an approved order releases its amount. Increase the envelope explicitly when adding purchasing funds. Drafts reserve no budget. The prototype does not track bank balances, tax, supplier price changes, actual payments or partial deliveries. A receipt uses one expiry date across its lines; use the earliest verified label date. Batch-specific partial receipts are future work.
+
+## Original BIz tools
+
+The full original chat, document analyser, cafe dashboard, calculation tests and experimental messaging adapters remain in the repository. Open /legacy.html for the original chat and /dashboard.html for its separate cafe demonstration. They do **not** use the new kirana ledger. See [the original README](docs/BIz-ORIGINAL.md) and [architecture reference](docs/AGENT-REFERENCE.md).
+
+The new server no longer forwards chat to the old hosted BIz deployment. The optional legacy document explainer calls Inception only when INCEPTION_API_KEY is set in the process environment. Its questions and extracted document text are sent to that provider. The stock workspace never needs that key. Existing Meta/Twilio adapters remain experimental and disconnected from the new ledger.
+
+## Design
+
+The landing page follows the supplied Swiss poster brief: warm paper, ink, red, Anton/Archivo/JetBrains Mono, four sticky scroll scenes, left-to-right text wipe, coherent five-stage timeline and a deterministic canvas route. A single rAF loop updates progress; IntersectionObserver reveals individual text elements. Reduced-motion CSS removes long pins and reveals content immediately. Fonts are requested from Google Fonts; system fallbacks remain usable.
+
+## Verification and remaining work
+
+The automated suite covers the inherited BIz tools plus budget constraints, receipt authority, FEFO sales, expiry exclusion, cancellation, CSV validation, persistent idempotency, stale requests and the HTTP approval-to-receipt flow. Browser verification also exercised approval, receipt and Hindi product lookup.
+
+This is a working local prototype, not a claim of production readiness or measured merchant savings. Next steps are a real kirana pilot, better demand history, partial/batch-specific receipts, secure multi-user hosting and an actual model-driven workflow if required for the final agentic-AI entry. AgentX seller negotiation and its official benchmark adapter are not implemented in this GAVS build.
+
+The original AGENTS.md, CLAUDE.md, RULES.md, team.json and event workflows document the earlier Buildathon. They remain intact for provenance; old event dates and metadata are not GAVS registration details. Work continues on gavs-development. Confirm competition rules on prior work and disclose the BIz foundation in submissions.

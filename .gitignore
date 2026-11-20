@@ -28,3 +28,4 @@ Thumbs.db
 # Local agent state and design scratch
 .data/
 .superdesign/tmp/
+.superdesign/init/
