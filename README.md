@@ -1,4 +1,7 @@
-# BIz
+# BIz — GAVS development
+
+This repository continues the existing BIz prototype for **GAVS PS 5.1: kirana inventory and working capital**, with an intended AgentX Challenge 2 seller mode. The competition features are not implemented yet. See [readiness assessment and development plan](docs/GAVS-READINESS.md). The linked deployment below is the earlier BIz demonstration, not a deployment of this repository.
+
 
 **Your business. Unblurred.**
 
