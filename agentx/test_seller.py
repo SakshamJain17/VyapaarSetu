@@ -97,6 +97,14 @@ class SellerTests(unittest.TestCase):
         self.assertEqual(reply['type'], 'accept')
         self.assertEqual(self.seller.wanted, {row['sku']: 1})
 
+    def test_turn_trace_survives_retained_history_limit(self):
+        import bridge
+        state = self.seller.state()
+        state['trace'] = [{'tool': 'old', 'result': {}, 'turn': 0}] * 80
+        result = bridge.main({'operation': 'turn', 'id': 'trace-test', 'state': state, 'mode': 'deterministic', 'message': self.request()})
+        self.assertTrue(result['trace'])
+        self.assertTrue(all(entry['turn'] == 1 for entry in result['trace']))
+
     def test_traceware_failure_blocks_reply(self):
         with patch.dict(os.environ, {'REZOLVE_API_KEY': 'test', 'REZOLVE_MERCHANT_ID': 'test'}), patch('urllib.request.urlopen', side_effect=TimeoutError()):
             reply = self.seller.respond(self.request())

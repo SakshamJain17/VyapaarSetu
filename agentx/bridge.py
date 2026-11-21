@@ -44,9 +44,8 @@ def main(payload):
     if payload.get('state'):
         seller.restore(payload['state'])
     seller.use_llm = payload.get('mode') == 'agentic'
-    before = len(seller.trace)
     reply = seller.respond(payload.get('message'))
-    return {'reply': reply, 'state': seller.state(), 'trace': seller.trace[before:],
+    return {'reply': reply, 'state': seller.state(), 'trace': [entry for entry in seller.trace if entry.get('turn') == seller.turn],
             'source': seller.last_source, 'usage': seller.usage, 'traceware': seller.traceware}
 
 

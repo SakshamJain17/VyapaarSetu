@@ -96,7 +96,7 @@ class Seller:
         self.traceware = {'status': 'not_configured'}
 
     def record(self, tool, result):
-        self.trace.append({'tool': tool, 'result': result})
+        self.trace.append({'tool': tool, 'result': result, 'turn': self.turn})
         self.trace = self.trace[-80:]
         return result
 
@@ -216,6 +216,7 @@ class Seller:
         return {'type': 'walk_away', 'text': 'I cannot complete this negotiation with verified terms.'}
 
     def respond(self, message):
+        self.last_source = 'deterministic'
         if self.closed or not isinstance(message, dict):
             return {'type': 'walk_away', 'text': 'This negotiation is closed.'}
         self.turn += 1
