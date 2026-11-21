@@ -2,7 +2,7 @@
 
 **The right stock. Every rupee considered. The final call is yours.**
 
-VyapaarSetu is a standalone GAVS project built on the full BIz codebase. Its focus is **PS 5.1: kiranas tying up cash in dead stock while running out of what sells**. The original code and Git history are preserved; the new entry point is a scroll-led introduction and a connected kirana workspace.
+VyapaarSetu is a commerce project targeting AgentX Challenge 2 built on the full BIz codebase. Its focus is **Selling to Machines: profitable and honest negotiation with buyer agents**. The original code and Git history are preserved; the new entry point is a scroll-led introduction and a connected kirana workspace.
 
 ## Run
 
@@ -32,7 +32,7 @@ The build exports static frontend assets only. **The workspace requires the Node
 6. The owner records a full receipt and expiry date. Stock updates once, and the purchase history remains visible.
 7. Sales consume the earliest sellable expiry first. The local English/Hindi/Hinglish calculation assistant answers product, expiry and budget questions from these same records.
 
-This is **bounded autonomous monitoring and drafting**, implemented in deterministic software. It is not a language-model planner, a learned forecast, or autonomous purchasing. Final purchasing authority stays with the owner, as GAVS PS 5.1 requires.
+This is **bounded autonomous monitoring and drafting**, implemented in deterministic software. It is not a language-model planner, a learned forecast, or autonomous purchasing. Final purchasing authority stays with the owner, as AgentX Challenge 2 requires.
 
 ## Import your inventory
 
@@ -68,6 +68,6 @@ The landing page follows the supplied Swiss poster brief: warm paper, ink, red, 
 
 The automated suite covers the inherited BIz tools plus budget constraints, receipt authority, FEFO sales, expiry exclusion, cancellation, CSV validation, persistent idempotency, stale requests and the HTTP approval-to-receipt flow. Browser verification also exercised approval, receipt and Hindi product lookup.
 
-This is a working local prototype, not a claim of production readiness or measured merchant savings. Next steps are a real kirana pilot, better demand history, partial/batch-specific receipts, secure multi-user hosting and an actual model-driven workflow if required for the final agentic-AI entry. AgentX seller negotiation and its official benchmark adapter are not implemented in this GAVS build.
+This is a working local prototype, not a claim of production readiness or measured merchant savings. Next steps are a real kirana pilot, better demand history, partial/batch-specific receipts, secure multi-user hosting and an actual model-driven workflow if required for the final agentic-AI entry. AgentX seller negotiation and its official benchmark adapter are not implemented in the current build.
 
-The original AGENTS.md, CLAUDE.md, RULES.md, team.json and event workflows document the earlier Buildathon. They remain intact for provenance; old event dates and metadata are not GAVS registration details. Work continues on gavs-development. Confirm competition rules on prior work and disclose the BIz foundation in submissions.
+The original AGENTS.md, CLAUDE.md, RULES.md, team.json and event workflows document the earlier Buildathon. They remain intact for provenance; old event dates and metadata are historical event metadata. Work continues on agentx-development. See docs/AGENTX-REQUIREMENTS.md for the current competition requirements and implementation gaps.

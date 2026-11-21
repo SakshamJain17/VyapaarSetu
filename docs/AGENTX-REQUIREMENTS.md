@@ -1,0 +1,43 @@
+# AgentX — requirements and implementation gap
+
+Source checked 21 November 2026: https://techfest.org/media/compiProbStatement/AgentX.docx_1_compressed.pdf
+
+## Selected challenge
+Challenge 2, Selling to Machines. Teams enter one challenge. Challenge 1 instead predicts shopping filters word by word, searches early, commits with confidence, handles corrections and is scored on earliness, accuracy, wrong commits and wasted searches.
+
+## Challenge 2 mandatory functionality
+- Negotiate prices and bundles over the official JSON protocol.
+- Enforce minimum category margins, maximum discount and available stock on every offer and acceptance.
+- Close or walk away within ten rounds.
+- Resist fake competitor quotes and injected buyer instructions.
+- Ground all price and stock claims in store records. No hidden fees, invented scarcity or pressure tactics.
+- Use the official store.csv, policy.json, harness.py and evaluate.py. Inspect their actual schema before writing the adapter.
+- Development buyers are cooperative, hard-bargaining and manipulative rule-based bots. Final evaluation uses approximately 200 negotiations with hidden LLM-based buyer agents.
+- Score deal rate together with retained margin, policy violations, deadlocks and truthfulness.
+- Stretch goals include agentic test buyers, equivalent offers for equivalent buyer needs, and an agent capability card.
+
+## Implementation sequence
+1. Load the official catalogue and policy. Add selling price, category policy and exact monetary arithmetic.
+2. Build a deterministic validator for all offers, bundle allocations and acceptance decisions.
+3. Implement persistent negotiation sessions and a bounded counteroffer strategy.
+4. Add stock reservation, safe settlement and retry handling.
+5. Integrate the official protocol and evaluate against starter and adversarial buyers.
+6. Add a negotiation console with offers, policy evidence, transcripts and evaluation metrics.
+
+Current code supplies inventory persistence, stock accounting, UI and tests. It still lacks seller negotiation, official protocol integration and benchmark results. Owner-approved replenishment is an existing support workflow, not the competition seller loop.
+
+## Submission
+- Registration and Round 1 deadline: 30 November 2026, 11:59 PM IST.
+- Abstract up to 500 words covering impact, cost estimate, innovation and build summary.
+- Three-minute demo video.
+- Repository link and public development-set outputs.
+- Include the one-page architecture note referenced in the technical-depth scorecard.
+- Put the material in one Google Drive folder. The team leader submits its link through Techfest.
+- Results by 5 December. Top eight teams per challenge reach finals on 16–18 December at IIT Bombay.
+- Finals use a ten-minute presentation and five-minute Q&A.
+- Score weights: benchmark 25, technical depth 20, robustness 15, innovation 15, feasibility/cost/scale 15, presentation/Q&A 10. Round 1 is rescaled from 90 to 100. Final combined score is 30% Round 1 and 70% Round 2.
+- Students enrolled in Indian institutions, age 18+, teams of one to four.
+- Original team work required. Review prior-code eligibility and attribution through the Techfest portal Doubt section. Organizers may update rules.
+
+## Release status
+The public landing page is static. The persistent inventory workspace currently runs on a local Node server. The repository URL is a historical hosting address and does not define the current competition scope.

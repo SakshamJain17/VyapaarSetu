@@ -1,4 +1,4 @@
-# VyapaarSetu — GAVS PS 5.1
+# VyapaarSetu — AgentX Challenge 2
 User-approved detailed direction below. Adapt the courier example to a kirana stock assistant; never claim a delivery promise or actual savings. Four scroll scenes tell an illustrative stock-to-approval workflow. CTA opens /workspace.html. Keep existing BIz as /legacy.html. Operational workspace follows the same paper, ink, red and typography with plain tables and explicit purchase approvals.
 
 # Summary
