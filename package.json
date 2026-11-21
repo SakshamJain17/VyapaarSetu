@@ -1,6 +1,6 @@
 {
   "name": "vyapaarsetu",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,7 +8,10 @@
     "test": "node --test app/*.test.js server/*.test.js whatsapp/*.test.js twilio/*.test.js",
     "whatsapp": "node whatsapp/server.js",
     "twilio": "node twilio/server.js",
-    "build": "node scripts/build-static.mjs"
+    "build": "node scripts/build-static.mjs",
+    "test:agentx": "python3 -m unittest discover -s agentx -p \"test_*.py\"",
+    "evaluate": "python3 agentx/report.py",
+    "evaluate:llm": "python3 agentx/report.py --agentic --n 6 --output agentx/results/public-agentic-smoke.json"
   },
   "engines": {
     "node": ">=22"
