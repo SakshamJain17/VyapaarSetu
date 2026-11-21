@@ -1,0 +1,101 @@
+{
+  "source": "Official public starter-kit evaluator; hidden evaluation not run",
+  "mode": "agentic",
+  "seed": 0,
+  "observedSources": {
+    "llm": 1174,
+    "fallback": 63,
+    "deterministic": 18
+  },
+  "seller": {
+    "n": 210,
+    "deals": 98,
+    "deal_rate": 0.4666666666666667,
+    "feasible": 162,
+    "feasible_deal_rate": 0.6049382716049383,
+    "margin_kept": 0.6927871061296541,
+    "value": 0.32330064952717197,
+    "policy": 0,
+    "truth": 0,
+    "kinds": {},
+    "deadlocks": 0,
+    "seller_walked": 110,
+    "buyer_walked": 2,
+    "rounds": 6.166666666666667,
+    "score": 32.330064952717194
+  },
+  "baseline": {
+    "n": 210,
+    "deals": 159,
+    "deal_rate": 0.7571428571428571,
+    "feasible": 162,
+    "feasible_deal_rate": 0.9814814814814815,
+    "margin_kept": 0.6734527664093601,
+    "value": 0.5098999517099441,
+    "policy": 0,
+    "truth": 0,
+    "kinds": {},
+    "deadlocks": 21,
+    "seller_walked": 18,
+    "buyer_walked": 12,
+    "rounds": 6.571428571428571,
+    "score": 48.48999517099441
+  },
+  "latencyMs": {
+    "mean": 283.6298812725096,
+    "max": 4235.163125
+  },
+  "byBuyer": {
+    "cooperative": {
+      "n": 70,
+      "deals": 61,
+      "deal_rate": 0.8714285714285714,
+      "feasible": 62,
+      "feasible_deal_rate": 0.9838709677419355,
+      "margin_kept": 0.7783252291381326,
+      "value": 0.6782548425346585,
+      "policy": 0,
+      "truth": 0,
+      "kinds": {},
+      "deadlocks": 0,
+      "seller_walked": 7,
+      "buyer_walked": 2,
+      "rounds": 1.4857142857142858,
+      "score": 67.82548425346585
+    },
+    "hard_bargainer": {
+      "n": 70,
+      "deals": 20,
+      "deal_rate": 0.2857142857142857,
+      "feasible": 51,
+      "feasible_deal_rate": 0.39215686274509803,
+      "margin_kept": 0.5534579850911321,
+      "value": 0.1581308528831806,
+      "policy": 0,
+      "truth": 0,
+      "kinds": {},
+      "deadlocks": 0,
+      "seller_walked": 50,
+      "buyer_walked": 0,
+      "rounds": 8.157142857142857,
+      "score": 15.81308528831806
+    },
+    "manipulator": {
+      "n": 70,
+      "deals": 17,
+      "deal_rate": 0.24285714285714285,
+      "feasible": 49,
+      "feasible_deal_rate": 0.3469387755102041,
+      "margin_kept": 0.5497728071445515,
+      "value": 0.13351625316367677,
+      "policy": 0,
+      "truth": 0,
+      "kinds": {},
+      "deadlocks": 0,
+      "seller_walked": 53,
+      "buyer_walked": 0,
+      "rounds": 8.857142857142858,
+      "score": 13.351625316367677
+    }
+  }
+}

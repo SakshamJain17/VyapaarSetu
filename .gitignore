@@ -29,3 +29,6 @@ Thumbs.db
 .data/
 .superdesign/tmp/
 .superdesign/init/
+
+.deploy-agentx/
+.vercel/

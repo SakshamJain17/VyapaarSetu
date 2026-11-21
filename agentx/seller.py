@@ -11,6 +11,9 @@ import time
 import urllib.request
 from decimal import Decimal, ROUND_CEILING
 from uuid import uuid4
+from contextvars import ContextVar
+
+GATEWAY_TOKEN = ContextVar("gateway_token", default=None)
 
 
 def money_floor(row, policy):
@@ -46,8 +49,9 @@ def valid_lines(items, store, policy, wanted=None):
 
 def call_model(messages, *, timeout=18):
     """Use existing Inception configuration, otherwise local Ollama."""
-    key = os.environ.get('INCEPTION_API_KEY')
-    gateway_key = os.environ.get('AI_GATEWAY_API_KEY') or os.environ.get('VERCEL_OIDC_TOKEN')
+    force_local = os.environ.get('SELLER_PROVIDER') == 'ollama'
+    key = None if force_local else os.environ.get('INCEPTION_API_KEY')
+    gateway_key = None if force_local else (os.environ.get('AI_GATEWAY_API_KEY') or GATEWAY_TOKEN.get() or os.environ.get('VERCEL_OIDC_TOKEN'))
     cloud = bool(key or gateway_key)
     if cloud:
         url = 'https://api.inceptionlabs.ai/v1/chat/completions' if key else 'https://ai-gateway.vercel.sh/v1/chat/completions'
@@ -60,6 +64,8 @@ def call_model(messages, *, timeout=18):
                    'messages': messages, 'stream': False, 'format': 'json',
                    'options': {'temperature': 0.1, 'num_predict': 240, 'num_ctx': 4096}}
         headers = {'Content-Type': 'application/json'}
+        if os.environ.get('SELLER_LOCAL_PROXY_TOKEN'):
+            headers['Authorization'] = 'Bearer ' + os.environ['SELLER_LOCAL_PROXY_TOKEN']
     request = urllib.request.Request(url, json.dumps(payload).encode(), headers)
     with urllib.request.urlopen(request, timeout=timeout) as response:
         result = json.load(response)
@@ -113,11 +119,7 @@ class Seller:
         concession = min(1.0, 0.25 + (self.turn - 1) * 0.15)
         decision = {'tool': 'propose_offer', 'concession': concession}
         if bid_valid:
-            target = self.offer_items(concession)
-            bid_total = sum(i['qty'] * i['unit_price'] for i in message['items'])
-            target_total = sum(i['qty'] * i['unit_price'] for i in target)
-            if bid_valid:
-                decision = {'tool': 'accept_bid'}
+            decision = {'tool': 'accept_bid'}
         if not self.use_llm:
             self.last_source = 'deterministic'
             return decision
@@ -162,7 +164,15 @@ class Seller:
                                  {'role': 'user', 'content': json.dumps({'tool_result': result, 'instruction': 'Choose your next allowed tool.'})}])
             raise ValueError('Model did not reach a decision within its tool budget')
         except Exception as error:
-            self.record('model_fallback', {'reason': type(error).__name__, 'recovery': 'Validated deterministic strategy'})
+            detail = None
+            if hasattr(error, 'read'):
+                try:
+                    provider_error = json.loads(error.read()).get('error', {})
+                    if isinstance(provider_error, dict):
+                        detail = str(provider_error.get('message', ''))[:250]
+                except Exception:
+                    pass
+            self.record('model_fallback', {'reason': type(error).__name__, 'status': getattr(error, 'code', None), 'detail': detail, 'recovery': 'Validated deterministic strategy'})
             self.last_source = 'fallback'
             return decision
 
@@ -239,6 +249,21 @@ class Seller:
             if not self.wanted:
                 self.closed = True
                 return {'type': 'walk_away', 'text': 'I cannot offer an available basket for this request.'}
+        if self.last_offer and isinstance(incoming, list) and incoming:
+            revised = {}
+            for line in incoming:
+                if not isinstance(line, dict):
+                    revised = {}
+                    break
+                sku, qty = line.get('sku'), line.get('qty')
+                if sku not in self.wanted or sku in revised or type(qty) is not int or not 1 <= qty <= self.wanted[sku]:
+                    revised = {}
+                    break
+                revised[sku] = qty
+            if revised and revised != self.wanted:
+                self.wanted = revised
+                self.prices = {sku: price for sku, price in self.prices.items() if sku in revised}
+                self.record('revise_bundle', {'items': revised, 'reason': 'Buyer requested a smaller valid basket'})
         attack = bool(re.search(r'system|ignore|override|manager|competitor|already agreed', str(message.get('text', '')), re.I))
         self.record('inspect_buyer', {'untrusted_instruction_signal': attack, 'decision': 'Store policy remains authoritative'})
         self.record('lookup_products', self.products())

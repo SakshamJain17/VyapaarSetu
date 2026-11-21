@@ -36,7 +36,7 @@ export async function createApp({root=process.cwd(),dataFile=resolve(root,'.data
     }
     return json(404,{error:'API route not found.'});
    }
-   const routes={'/agentx-results.json':'agentx/results/public-deterministic.json','/':'index.html','/index.html':'index.html','/workspace.html':'workspace.html','/seller.html':'seller.html','/legacy.html':'legacy.html','/dashboard.html':'dashboard.html','/docs/sample-sales.csv':'docs/sample-sales.csv','/docs/sample-inventory.csv':'docs/sample-inventory.csv'};
+   const routes={'/agentx-agentic-results.json':'agentx/results/public-agentic.json','/agentx-results.json':'agentx/results/public-deterministic.json','/':'index.html','/index.html':'index.html','/workspace.html':'workspace.html','/seller.html':'seller.html','/legacy.html':'legacy.html','/dashboard.html':'dashboard.html','/docs/sample-sales.csv':'docs/sample-sales.csv','/docs/sample-inventory.csv':'docs/sample-inventory.csv'};
    let file=routes[path];
    if(/^\/app\/[a-z0-9-]+\.(?:js|css)$/.test(path)&&!path.endsWith('.test.js'))file=path.slice(1);
    check(req.method==='GET'&&file,'Not found.',404);

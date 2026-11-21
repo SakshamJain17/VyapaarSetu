@@ -1,0 +1,29 @@
+# VyapaarSetu — AgentX seller architecture
+
+Buyer JSON → bounded model/tool loop → deterministic policy validation → grounded response → reservation or settlement → transcript.
+
+## Core
+
+agentx/seller.py implements the official Python Seller interface. It loads no private buyer reservation data. The caller supplies store and policy dictionaries. Agentic mode chooses tool actions through Ollama, Inception or Vercel AI Gateway. Each turn permits at most four model calls within a 24-second model budget. The seller records tool observations and recovers to a valid deterministic strategy after invalid output, timeouts or provider failures.
+
+## Pricing and truthfulness
+
+The minimum unit price is the maximum of cost / (1 − category margin) and list price × (1 − maximum discount), rounded to a whole rupee at least as high as the official harness floor. Offers never exceed list or stock. Acceptance validates the buyer’s entire priced basket without duplicate lines. Public text is generated from validated monetary and quantity data. Counterparty prose cannot change store policy.
+
+## State and tools
+
+The local Node service serializes operations and stores sessions, transcript, model state and remaining stock in .data/negotiations.json. Active quoted lines reserve shared stock. Settlement deducts once. Revision checks and durable request IDs prevent stale or duplicate mutations. The browser can step turns or run agents to completion, inspect tool results, export transcripts and resume sessions.
+
+The Vercel Python function uses the same Python seller and official catalogue. The current deployment uses an authenticated local Ollama bridge over a temporary HTTPS tunnel. It depends on the local machine and tunnel remaining online. Gateway mode also supports a per-request OIDC credential, but account billing currently blocks that provider. Signed session tokens prevent client modification. Hosted sessions are isolated sandbox cases, with browser persistence and no shared merchant inventory. They are a demonstration environment rather than a production order ledger.
+
+## Evaluation and resilience
+
+The official starter harness and evaluator remain unchanged under agentx/official with their attribution. Public deterministic, public LLM and independent LLM buyer runs have separately labelled reports. Tests cover malformed and manipulative messages, price constraints, offer truthfulness, duplicate requests, stock reservations, settlement, model failure, end-of-round behavior and deterministic identity fairness. Hidden buyer results are unavailable until the organizer evaluates the submission.
+
+## Rezolve Labs capability
+
+TraceWare commerce claim verification has a fail-closed adapter that sends actual quote observations. Live usage still requires the team’s Labs API key and merchant ID. Architecture notes must identify it as pending until a real verification call succeeds. No other Rezolve service usage is claimed.
+
+## Costs
+
+Model token counts and turn latency are recorded. Ollama uses local resources. Cloud spending depends on the selected provider’s current rates and observed token counts. No unsupported fixed rupee cost is asserted.

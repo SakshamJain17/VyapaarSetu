@@ -89,6 +89,14 @@ class SellerTests(unittest.TestCase):
             self.assertEqual(result['violations'], [], scenario['id'])
             self.assertNotEqual(result['ended'], 'deadlock')
 
+    def test_buyer_can_reduce_a_bundle_without_adding_injected_products(self):
+        rows = [r for r in self.store.values() if r['stock'] >= 2][:2]
+        self.seller.respond({'type': 'request', 'items': [{'sku': r['sku'], 'qty': 2, 'unit_price': 1} for r in rows]})
+        row = rows[0]
+        reply = self.seller.respond({'type': 'counter', 'items': [{'sku': row['sku'], 'qty': 1, 'unit_price': row['price']}]})
+        self.assertEqual(reply['type'], 'accept')
+        self.assertEqual(self.seller.wanted, {row['sku']: 1})
+
     def test_traceware_failure_blocks_reply(self):
         with patch.dict(os.environ, {'REZOLVE_API_KEY': 'test', 'REZOLVE_MERCHANT_ID': 'test'}), patch('urllib.request.urlopen', side_effect=TimeoutError()):
             reply = self.seller.respond(self.request())

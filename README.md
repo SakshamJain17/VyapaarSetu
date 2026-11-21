@@ -1,73 +1,66 @@
-# VyapaarSetu
+# VyapaarSetu — AgentX Seller
 
-**The right stock. Every rupee considered. The final call is yours.**
+An agentic seller for IIT Bombay Techfest AgentX Challenge 2, Selling to Machines. Build a basket, send a buyer agent, inspect the model’s tools, and follow the policy-validated negotiation to a deal or a walk-away.
 
-VyapaarSetu is a commerce project targeting AgentX Challenge 2 built on the full BIz codebase. Its focus is **Selling to Machines: profitable and honest negotiation with buyer agents**. The original code and Git history are preserved; the new entry point is a scroll-led introduction and a connected kirana workspace.
+The complete original BIz source and Git history are retained. Official starter-kit files are attributed and unmodified in agentx/official. The new seller is implemented in agentx/seller.py.
 
 ## Run
 
-Requires **Node.js 22+**:
+Requires Node.js 22+ and Python 3.9+.
 
 ```sh
 npm ci --ignore-scripts
 npm run dev
 ```
 
-Open http://localhost:4173 for the introduction, or http://localhost:4173/workspace.html for the working product. The server binds to loopback. No API key is needed for the stock workspace.
+Open http://localhost:4173/seller.html for the negotiation arena. The landing page is at /. The earlier inventory workflow remains at /workspace.html. Original BIz tools remain at /legacy.html and /dashboard.html with their separate illustrative cafe data.
+
+For agentic mode, use an installed Ollama model and running Ollama server. The default is qwen2.5-coder:1.5b. Set SELLER_MODEL to another installed compatible model, or set INCEPTION_API_KEY for Inception. The current hosted demo uses an authenticated bridge to local Ollama. It requires the model bridge, tunnel and this computer to stay online. AI Gateway with per-request OIDC and google/gemini-2.5-flash-lite is also supported, but this Vercel account currently requires a billing card before serving Gateway requests. The UI labels actual LLM decisions and deterministic fallback separately.
+
+## Seller features
+
+- Official 100-product store, category margin rules, maximum discount and ten-round protocol.
+- Multi-product bundles, counteroffers, smaller-basket revisions, acceptance and walk-away.
+- LLM-directed catalogue, policy and bid-review tools with bounded execution and deterministic price validation.
+- Prompt-injection resistance through fixed authoritative policy and validation outside the model.
+- Tool-rendered grounded replies, with no invented prices, scarcity, fees or claims.
+- Cooperative, hard-bargaining, manipulative, manual and independent LLM buyers.
+- Local persistent sessions, active stock reservations, settlement, stale-revision checks and durable retry IDs.
+- Signed browser-isolated hosted sandbox sessions.
+- Tool traces, measured latency, token counts in exports, session history, transcript export and an agent card.
+- Swiss poster interface with animated offers and optional falling-currency canvas, plus reduced-motion support.
+
+## Validate and evaluate
 
 ```sh
 npm test
+npm run test:agentx
 npm run build
+npm run evaluate
+npm run evaluate:llm
+python3 agentx/official/harness.py --seller agentx/seller.py --buyer manipulator --seed 3
+SELLER_MODE=agentic python3 agentx/official/evaluate.py --seller agentx/seller.py --n 6 --log /tmp/llm-transcripts.jsonl
+SELLER_MODE=agentic python3 agentx/official/evaluate.py --seller agentx/seller.py --buyers agentx/agentic_buyers.py --n 6
 ```
 
-The build exports static frontend assets only. **The workspace requires the Node server and durable local storage. Uploading dist/ to a static host does not deploy its API or monitor.** Do not run multiple server processes against the same data file.
+The adapter defaults to deterministic mode for reproducible command-line baseline comparison. SELLER_MODE=agentic enables the model loop. Interactive sessions select the mode directly. The official public evaluator is not the hidden competition evaluation. Reports under agentx/results record actual source, sample size and observed model/fallback turns. Public performance still needs improvement against the starter baseline; see the current measured reports rather than assuming benchmark superiority.
 
-## Working flow
+## Rezolve requirement
 
-1. The server initializes a clearly labelled illustrative kirana inventory and scans immediately.
-2. A deterministic monitor checks stock every 60 seconds while the server is running. Sales, receipts, imports and budget changes also trigger replanning.
-3. It flags low stock, expiry and slow stock; expired batches are excluded from sellable quantities.
-4. It prepares supplier purchase drafts within the owner's remaining purchase envelope. Quantities respect pack sizes, expected daily demand, lead time and approved purchases on order.
-5. The owner reviews a draft and approves or rejects it. Approval reserves budget; it does not send a supplier order or payment.
-6. The owner records a full receipt and expiry date. Stock updates once, and the purchase history remains visible.
-7. Sales consume the earliest sellable expiry first. The local English/Hindi/Hinglish calculation assistant answers product, expiry and budget questions from these same records.
+The downloaded starter kit requires at least one Rezolve Labs capability. The TraceWare adapter is implemented and fails closed when configured verification rejects or cannot verify a reply. Configure REZOLVE_API_KEY and REZOLVE_MERCHANT_ID using the team’s Labs account, then verify real usage before submission. Live integration remains pending while the UI reports not_configured.
 
-This is **bounded autonomous monitoring and drafting**, implemented in deterministic software. It is not a language-model planner, a learned forecast, or autonomous purchasing. Final purchasing authority stays with the owner, as AgentX Challenge 2 requires.
+## Hosting and persistence
 
-## Import your inventory
+Local persistent data is stored under .data and ignored by Git. One Node process owns those files. Hosted seller sessions are signed and isolated per browser, with a fresh fictional catalogue per case. They do not reserve shared physical merchant stock. The hosted API requires SELLER_SESSION_SECRET, generated during deployment. The Vercel function can read x-vercel-oidc-token per request for Gateway mode. The current Ollama bridge uses a separate server-side secret and a fixed model endpoint. Neither credential reaches browser storage. The frontend contains no model API keys. Do not use this sandbox for real orders or payments.
 
-Use [the example CSV](docs/sample-inventory.csv). The workspace previews and validates imports, then requires confirmation before replacing inventory. Receive or cancel approved orders first.
+The original inventory monitor still runs locally. It has a separate data model and requires the Node server. A static frontend upload alone cannot host that durable inventory service.
 
-Required columns:
+## Competition materials
 
-```text
-id,name,supplier,cost,stock,daily_demand,pack,lead_days,expiry
-```
+Read docs/AGENTX-REQUIREMENTS.md, docs/AGENT-CARD.md and docs/ARCHITECTURE.md. Include the abstract, three-minute demo, repository link, public outputs and architecture note in the organizer’s submission folder. Disclose the BIz foundation and retain the official starter-kit attribution. Original event files AGENTS.md, CLAUDE.md, RULES.md and team.json remain historical provenance. Enter the current team’s actual information on the competition portal.
 
-Optional: aliases (pipe-separated) and category. Cost is rupees with up to two decimal places. Quantities, demand, packs and lead times are whole numbers; a unit is a retail pack, not a fraction of a kilogram. Expiry uses YYYY-MM-DD. Imports support 1–500 products under 2 MB, one opening batch per product. Costs and daily demand are owner-supplied inputs, not independently verified facts.
+## Hosted model bridge
 
-## Persistence and boundaries
+The current hosted demo routes model requests through a temporary Cloudflare tunnel to a loopback-only, bearer-authenticated Ollama bridge. The bridge allows only bounded chat requests to the configured model. It exposes no inventory routes or arbitrary Ollama management endpoints. Unauthenticated requests return 401. The bridge token lives in an ignored .data file and the Vercel encrypted environment. No token is committed.
 
-Records are stored in .data/inventory.json, ignored by Git. Override its location with VYAPAAR_DATA_FILE; set PORT to change the local port. Writes are serialized within one server process and replace the file atomically. Revision checks prevent stale approvals. Request IDs prevent duplicate retries across restarts. The latest 500 activity events are shown/retained; order history and request IDs remain in the store.
-
-Use Export backup for a complete JSON backup. To restore, stop the server, preserve the existing data file, replace it with the exported JSON and restart. Backups contain business records; keep them private. Do not edit the store while the server is running.
-
-The purchase budget is an owner-defined cumulative envelope: approved and received purchases both count against it; cancelling an approved order releases its amount. Increase the envelope explicitly when adding purchasing funds. Drafts reserve no budget. The prototype does not track bank balances, tax, supplier price changes, actual payments or partial deliveries. A receipt uses one expiry date across its lines; use the earliest verified label date. Batch-specific partial receipts are future work.
-
-## Original BIz tools
-
-The full original chat, document analyser, cafe dashboard, calculation tests and experimental messaging adapters remain in the repository. Open /legacy.html for the original chat and /dashboard.html for its separate cafe demonstration. They do **not** use the new kirana ledger. See [the original README](docs/BIz-ORIGINAL.md) and [architecture reference](docs/AGENT-REFERENCE.md).
-
-The new server no longer forwards chat to the old hosted BIz deployment. The optional legacy document explainer calls Inception only when INCEPTION_API_KEY is set in the process environment. Its questions and extracted document text are sent to that provider. The stock workspace never needs that key. Existing Meta/Twilio adapters remain experimental and disconnected from the new ledger.
-
-## Design
-
-The landing page follows the supplied Swiss poster brief: warm paper, ink, red, Anton/Archivo/JetBrains Mono, four sticky scroll scenes, left-to-right text wipe, coherent five-stage timeline and a deterministic canvas route. A single rAF loop updates progress; IntersectionObserver reveals individual text elements. Reduced-motion CSS removes long pins and reveals content immediately. Fonts are requested from Google Fonts; system fallbacks remain usable.
-
-## Verification and remaining work
-
-The automated suite covers the inherited BIz tools plus budget constraints, receipt authority, FEFO sales, expiry exclusion, cancellation, CSV validation, persistent idempotency, stale requests and the HTTP approval-to-receipt flow. Browser verification also exercised approval, receipt and Hindi product lookup.
-
-This is a working local prototype, not a claim of production readiness or measured merchant savings. Next steps are a real kirana pilot, better demand history, partial/batch-specific receipts, secure multi-user hosting and an actual model-driven workflow if required for the final agentic-AI entry. AgentX seller negotiation and its official benchmark adapter are not implemented in the current build.
-
-The original AGENTS.md, CLAUDE.md, RULES.md, team.json and event workflows document the earlier Buildathon. They remain intact for provenance; old event dates and metadata are historical event metadata. Work continues on agentx-development. See docs/AGENTX-REQUIREMENTS.md for the current competition requirements and implementation gaps.
+To restart the same local bridge, run python3 agentx/model_proxy.py. A replacement quick tunnel receives a new hostname, which must be updated in the Vercel OLLAMA_URL setting. For independent always-on hosting, configure cloud model access or host the model bridge on an always-on server. The current temporary bridge is an explicit demo dependency.

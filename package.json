@@ -11,7 +11,7 @@
     "build": "node scripts/build-static.mjs",
     "test:agentx": "python3 -m unittest discover -s agentx -p \"test_*.py\"",
     "evaluate": "python3 agentx/report.py",
-    "evaluate:llm": "python3 agentx/report.py --agentic --n 6 --output agentx/results/public-agentic-smoke.json"
+    "evaluate:llm": "python3 agentx/report.py --agentic --output agentx/results/public-agentic.json"
   },
   "engines": {
     "node": ">=22"

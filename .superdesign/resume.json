@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "targets": {
+    "/seller.html": {
+      "targetKind": "new-target",
+      "projectId": "19338e38-6a6e-4a0c-989b-90e492f52903",
+      "activeDraftId": "49a822ae-81b5-4556-bd6b-cbcc2ec4aba5",
+      "designSystemPath": ".superdesign/design-system.md",
+      "contextFiles": [
+        ".superdesign/design-system.md"
+      ],
+      "fingerprints": {
+        ".superdesign/design-system.md": "681d67db1e3d97fe75920ac81ba526b57e2e3a141db6d760c21ec490deb0c960"
+      },
+      "drafts": {
+        "49a822ae-81b5-4556-bd6b-cbcc2ec4aba5": {
+          "title": "AgentX Negotiation Console",
+          "visualDirection": "Swiss poster in paper, ink and red; operational three-column agent arena with currency rain",
+          "currentVersion": 1
+        }
+      },
+      "updatedAt": "2026-11-21T08:40:13.216316+00:00"
+    }
+  }
+}

@@ -14,7 +14,7 @@ from uuid import uuid4
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'agentx'))
 from bridge import main as execute
-from seller import valid_lines
+from seller import valid_lines, GATEWAY_TOKEN
 
 
 def encode_state(session):
@@ -49,7 +49,7 @@ def catalogue():
     data = execute({'operation': 'catalogue'})
     data.update({'remaining': {p['sku']: p['stock'] for p in data['products']}, 'reserved': {},
         'sandbox': True, 'summary': {'sessions': 0, 'deals': 0, 'profit': 0, 'active': 0}, 'sessions': [],
-        'model': {'provider': 'Inception' if os.environ.get('INCEPTION_API_KEY') else 'Vercel AI Gateway',
+        'model': {'provider': 'Authenticated Ollama bridge' if os.environ.get('SELLER_PROVIDER') == 'ollama' else ('Inception' if os.environ.get('INCEPTION_API_KEY') else 'Vercel AI Gateway'),
                   'name': os.environ.get('SELLER_MODEL', 'google/gemini-2.5-flash-lite')},
         'rezolve': {'configured': bool(os.environ.get('REZOLVE_API_KEY') and os.environ.get('REZOLVE_MERCHANT_ID')), 'capability': 'TraceWare'},
         'agentCard': {'authority': ['Quote available baskets', 'Accept validated bids', 'Walk away within ten seller turns'],
@@ -142,6 +142,7 @@ class handler(BaseHTTPRequestHandler):
         self.respond(200, catalogue())
 
     def do_POST(self):
+        identity = GATEWAY_TOKEN.set(self.headers.get('x-vercel-oidc-token'))
         try:
             length = int(self.headers.get('Content-Length', 0))
             if not 0 < length <= 2000000:
@@ -154,3 +155,5 @@ class handler(BaseHTTPRequestHandler):
             self.respond(400, {'error': str(error)[:200]})
         except Exception:
             self.respond(503, {'error': 'The seller service could not complete this turn. Try again.'})
+        finally:
+            GATEWAY_TOKEN.reset(identity)

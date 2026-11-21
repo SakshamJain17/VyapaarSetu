@@ -1,0 +1,11 @@
+{
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/negotiation.py": {
+      "maxDuration": 60,
+      "includeFiles": "agentx/**"
+    }
+  }
+}

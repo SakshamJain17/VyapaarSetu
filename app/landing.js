@@ -1,6 +1,6 @@
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const stages=[...document.querySelectorAll('[data-stage]')];
-const series=[{minute:0,status:'READ THE RECORDS'},{minute:2,status:'SPOT THE RISK'},{minute:5,status:'RESPECT THE BUDGET'},{minute:8,status:'WAIT FOR YOUR YES'},{minute:10,status:'CLOSE THE LOOP'}];
+const series=[{minute:0,status:'READ THE REQUEST'},{minute:2,status:'RETRIEVE THE POLICY'},{minute:5,status:'MAKE THE COUNTER'},{minute:8,status:'VERIFY THE CLAIMS'},{minute:10,status:'CLOSE THE LOOP'}];
 // Keep original text nodes and semantic elements intact; animate only word spans.
 for(const el of document.querySelectorAll('[data-words]')){
  let n=0;const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);

@@ -16,7 +16,7 @@ Challenge 2, Selling to Machines. Teams enter one challenge. Challenge 1 instead
 - Score deal rate together with retained margin, policy violations, deadlocks and truthfulness.
 - Stretch goals include agentic test buyers, equivalent offers for equivalent buyer needs, and an agent capability card.
 
-## Implementation sequence
+## Implemented development sequence
 1. Load the official catalogue and policy. Add selling price, category policy and exact monetary arithmetic.
 2. Build a deterministic validator for all offers, bundle allocations and acceptance decisions.
 3. Implement persistent negotiation sessions and a bounded counteroffer strategy.
@@ -24,7 +24,7 @@ Challenge 2, Selling to Machines. Teams enter one challenge. Challenge 1 instead
 5. Integrate the official protocol and evaluate against starter and adversarial buyers.
 6. Add a negotiation console with offers, policy evidence, transcripts and evaluation metrics.
 
-Current code supplies inventory persistence, stock accounting, UI and tests. It still lacks seller negotiation, official protocol integration and benchmark results. Owner-approved replenishment is an existing support workflow, not the competition seller loop.
+The seller now implements the official Python protocol, model-directed tool actions, policy validation, bundle revisions, local stock reservations, settlement, transcript export and separate public evaluator reports. The prior inventory workflow remains available as a supporting tool. Live Rezolve verification is pending the team’s Labs credentials. Public deterministic and LLM performance remain below the starter baseline and need optimization before submission. Both 210-case runs have zero measured policy violations, truthfulness violations and deadlocks.
 
 ## Submission
 - Registration and Round 1 deadline: 30 November 2026, 11:59 PM IST.
@@ -40,4 +40,8 @@ Current code supplies inventory persistence, stock accounting, UI and tests. It 
 - Original team work required. Review prior-code eligibility and attribution through the Techfest portal Doubt section. Organizers may update rules.
 
 ## Release status
-The public landing page is static. The persistent inventory workspace currently runs on a local Node server. The repository URL is a historical hosting address and does not define the current competition scope.
+The public site includes an interactive Python seller sandbox using signed browser-isolated sessions. Local Node mode adds a durable shared inventory ledger and session service. The separate original inventory workspace runs locally. The repository URL is historical and does not define the current competition scope.
+
+## Starter-kit requirement discovered during implementation
+
+The official README explicitly requires at least one Rezolve Labs capability. The implemented TraceWare commerce verification adapter must be configured with the team’s API key and merchant ID and exercised successfully before claiming compliance. The public score also must exceed 60% of the reference baseline on the hidden run to qualify for shortlisting. No hidden-run result is available locally.

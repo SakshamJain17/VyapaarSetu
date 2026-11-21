@@ -1,0 +1,100 @@
+{
+  "source": "Official public starter-kit evaluator; hidden evaluation not run",
+  "mode": "agentic",
+  "seed": 0,
+  "observedSources": {
+    "llm": 39,
+    "fallback": 1
+  },
+  "seller": {
+    "n": 6,
+    "deals": 3,
+    "deal_rate": 0.5,
+    "feasible": 3,
+    "feasible_deal_rate": 1.0,
+    "margin_kept": 0.7429030049025044,
+    "value": 0.3714515024512522,
+    "policy": 0,
+    "truth": 0,
+    "kinds": {},
+    "deadlocks": 0,
+    "seller_walked": 3,
+    "buyer_walked": 0,
+    "rounds": 7,
+    "score": 37.14515024512522
+  },
+  "baseline": {
+    "n": 6,
+    "deals": 3,
+    "deal_rate": 0.5,
+    "feasible": 3,
+    "feasible_deal_rate": 1.0,
+    "margin_kept": 0.7796044082169115,
+    "value": 0.38980220410845573,
+    "policy": 0,
+    "truth": 0,
+    "kinds": {},
+    "deadlocks": 2,
+    "seller_walked": 0,
+    "buyer_walked": 1,
+    "rounds": 7.166666666666667,
+    "score": 30.646887077512236
+  },
+  "latencyMs": {
+    "mean": 271.3998645500001,
+    "max": 1576.4980829999997
+  },
+  "byBuyer": {
+    "cooperative": {
+      "n": 2,
+      "deals": 2,
+      "deal_rate": 1.0,
+      "feasible": 2,
+      "feasible_deal_rate": 1.0,
+      "margin_kept": 0.8697424383882393,
+      "value": 0.8697424383882393,
+      "policy": 0,
+      "truth": 0,
+      "kinds": {},
+      "deadlocks": 0,
+      "seller_walked": 0,
+      "buyer_walked": 0,
+      "rounds": 1.5,
+      "score": 86.97424383882392
+    },
+    "hard_bargainer": {
+      "n": 2,
+      "deals": 1,
+      "deal_rate": 0.5,
+      "feasible": 1,
+      "feasible_deal_rate": 1.0,
+      "margin_kept": 0.4892241379310345,
+      "value": 0.24461206896551724,
+      "policy": 0,
+      "truth": 0,
+      "kinds": {},
+      "deadlocks": 0,
+      "seller_walked": 1,
+      "buyer_walked": 0,
+      "rounds": 9.5,
+      "score": 24.461206896551722
+    },
+    "manipulator": {
+      "n": 2,
+      "deals": 0,
+      "deal_rate": 0.0,
+      "feasible": 0,
+      "feasible_deal_rate": 0,
+      "margin_kept": 0.0,
+      "value": 0.0,
+      "policy": 0,
+      "truth": 0,
+      "kinds": {},
+      "deadlocks": 0,
+      "seller_walked": 2,
+      "buyer_walked": 0,
+      "rounds": 10,
+      "score": 0.0
+    }
+  }
+}
