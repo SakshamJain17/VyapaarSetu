@@ -1,6 +1,7 @@
 VyapaarSetu - AgentX Challenge 2: Selling to Machines
 
 Code repository: https://github.com/SakshamJain17/VyapaarSetu
+Prepared materials branch: https://github.com/SakshamJain17/VyapaarSetu/tree/agentx-development
 Live arena: https://vyapaarsetu-two.vercel.app/seller.html
 Landing page: https://vyapaarsetu-two.vercel.app/
 Seller entry point: agentx/seller.py:Seller
