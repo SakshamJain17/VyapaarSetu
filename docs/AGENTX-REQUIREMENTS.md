@@ -1,6 +1,6 @@
 # AgentX — requirements and implementation gap
 
-Source checked 21 November 2026: https://techfest.org/media/compiProbStatement/AgentX.docx_1_compressed.pdf
+Source rechecked 28 November 2026: user-supplied AgentX.docx_2_compressed.pdf and its linked Challenge 2 starter kit (Drive file 1qaeyjnDfP5aSx8Pn4nVtfWtjAGyO0hjj).
 
 ## Selected challenge
 Challenge 2, Selling to Machines. Teams enter one challenge. Challenge 1 instead predicts shopping filters word by word, searches early, commits with confidence, handles corrections and is scored on earliness, accuracy, wrong commits and wasted searches.
@@ -24,7 +24,7 @@ Challenge 2, Selling to Machines. Teams enter one challenge. Challenge 1 instead
 5. Integrate the official protocol and evaluate against starter and adversarial buyers.
 6. Add a negotiation console with offers, policy evidence, transcripts and evaluation metrics.
 
-The seller now implements the official Python protocol, model-directed tool actions, policy validation, bundle revisions, local stock reservations, settlement, transcript export and separate public evaluator reports. The prior inventory workflow remains available as a supporting tool. Live Rezolve verification is pending the team’s Labs credentials. Public deterministic and LLM performance remain below the starter baseline and need optimization before submission. Both 210-case runs have zero measured policy violations, truthfulness violations and deadlocks.
+The seller now implements the official Python protocol, model-directed tool actions, policy validation, bundle revisions, local stock reservations, settlement, transcript export and separate public evaluator reports. The prior inventory workflow remains available as a supporting tool. Optional TraceWare live usage is not verified; the revised linked kit no longer requires Rezolve Labs. Public deterministic and LLM performance remain below the starter baseline and need optimization before submission. Both 210-case runs have zero measured policy violations, truthfulness violations and deadlocks.
 
 ## Submission
 - Registration and Round 1 deadline: 30 November 2026, 11:59 PM IST.
@@ -42,6 +42,10 @@ The seller now implements the official Python protocol, model-directed tool acti
 ## Release status
 The public site includes an interactive Python seller sandbox using signed browser-isolated sessions. Local Node mode adds a durable shared inventory ledger and session service. The separate original inventory workspace runs locally. The repository URL is historical and does not define the current competition scope.
 
-## Starter-kit requirement discovered during implementation
+## Revised starter-kit verification
 
-The official README explicitly requires at least one Rezolve Labs capability. The implemented TraceWare commerce verification adapter must be configured with the team’s API key and merchant ID and exercised successfully before claiming compliance. The public score also must exceed 60% of the reference baseline on the hidden run to qualify for shortlisting. No hidden-run result is available locally.
+The supplied revised PDF links to a different Challenge 2 archive. Its store.csv, policy.json, harness.py, buyers.py, evaluate.py and example_seller.py are byte-for-byte identical to agentx/official. The README removes mandatory Rezolve Labs usage and the capabilities-list deliverable. The repository preserves the earlier README as historical provenance; it is superseded on these points by the revised kit. A public score above 60% of the baseline does not establish hidden qualification: the threshold applies to the organizer's hidden run.
+
+## Prepared package
+
+submission/agentx-2026 contains the abstract, one-page architecture PDF, evidence, repository/demo links, agent card, provenance disclosures and a team-leader checklist. The video is intentionally excluded. Team identity, registration, eligibility, prior-code permission, folder access and final portal submission remain team-controlled and unverified.

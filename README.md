@@ -45,9 +45,9 @@ SELLER_MODE=agentic python3 agentx/official/evaluate.py --seller agentx/seller.p
 
 The adapter defaults to deterministic mode for reproducible command-line baseline comparison. SELLER_MODE=agentic enables the model loop. Interactive sessions select the mode directly. The official public evaluator is not the hidden competition evaluation. Reports under agentx/results record actual source, sample size and observed model/fallback turns. Public performance still needs improvement against the starter baseline; see the current measured reports rather than assuming benchmark superiority.
 
-## Rezolve requirement
+## Optional Rezolve integration
 
-The downloaded starter kit requires at least one Rezolve Labs capability. The TraceWare adapter is implemented and fails closed when configured verification rejects or cannot verify a reply. Configure REZOLVE_API_KEY and REZOLVE_MERCHANT_ID using the team’s Labs account, then verify real usage before submission. Live integration remains pending while the UI reports not_configured.
+The revised AgentX PDF supplied on 28 November 2026 links to a starter kit whose README removes the former mandatory Rezolve Labs requirement. Its technical files match the existing kit. TraceWare remains optional: its adapter fails closed when configured verification rejects or cannot verify a reply. Live service usage is not verified or claimed. See submission/agentx-2026 for the prepared non-video submission materials and remaining team-controlled checks.
 
 ## Hosting and persistence
 

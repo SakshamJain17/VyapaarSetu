@@ -1,0 +1,12 @@
+VYAPAARSETU - AGENTX CHALLENGE 2
+
+01-Abstract.pdf / .txt: submission abstract (under 500 words).
+02-Architecture.pdf / .txt: one-page architecture note.
+03-Benchmark-Evidence.md: measured results, limitations and reproducibility.
+04-Repository-and-Demo.txt: code and live links.
+05-Provenance-and-Limitations.txt: attribution, current deployment dependency and originality review.
+06-Team-Leader-Checklist.txt: remaining team-controlled steps and deadline.
+07-Agent-Card.md: authority, constraints and fairness scope.
+evidence/: public reports and complete recorded transcripts, plus current official-format default output.
+
+Video intentionally excluded. Add the three-minute video before final submission. Team identity, registration and prior-code eligibility remain unverified; review the checklist before submitting. This folder is prepared material, not proof of organizer acceptance or a hidden benchmark score.

@@ -1,0 +1,11 @@
+PROVENANCE AND LIMITATIONS
+
+VyapaarSetu extends the existing BIz codebase; the repository retains the earlier source, history and attribution. The AgentX seller, tool controller, negotiation sessions, arena, buyers and evaluation reports are additions. Official catalogue, policy, harness, evaluator, buyer bots and baseline are supplied competition assets and are not claimed as original team work.
+
+The user-supplied revised AgentX PDF links to starter kit file 1qaeyjnDfP5aSx8Pn4nVtfWtjAGyO0hjj. Its six technical files exactly match the earlier downloaded kit. Its README removes the older mandatory Rezolve Labs section. Optional TraceWare code remains available but live service use is not verified or claimed.
+
+The competition requires original participating-team work. Prior BIz reuse and actual authorship eligibility must be confirmed through the Techfest Doubt portal before making a compliance declaration. Historical team.json belongs to the original Buildathon and does not establish the current AgentX team. Current team name, Team ID, leader, membership, enrollment and age are not independently verified.
+
+The hosted model currently depends on a local computer and temporary authenticated connection. Hosted sandbox sessions have isolated fictional stock, not a shared merchant ledger. Local sessions support persistent stock reservations and settlement. No actual orders or payments occur.
+
+Public LLM score 32.33 is below the reference 48.49. Zero measured violations in development runs is not a guarantee against hidden attacks. Stochastic fairness has not been established. Token counts are available per exported interactive session; total benchmark token usage was not captured in the historical aggregate reports. Cost estimates are explicit assumptions, not invoices or power measurements.

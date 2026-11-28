@@ -1,0 +1,11 @@
+VyapaarSetu - AgentX Challenge 2: Selling to Machines
+
+Code repository: https://github.com/SakshamJain17/VyapaarSetu
+Live arena: https://vyapaarsetu-two.vercel.app/seller.html
+Landing page: https://vyapaarsetu-two.vercel.app/
+Seller entry point: agentx/seller.py:Seller
+Implementation revision: df5520bd3bd3d13a8c230186f22c2dfb9eeb3974
+
+AI demo availability: currently requires the local Ollama host and authenticated temporary bridge to remain online. Deterministic evaluation is self-contained. No orders, payments or real merchant stock are involved.
+
+See 03-Benchmark-Evidence.md and evidence/ for measured public outputs and full transcripts. See 05-Provenance-and-Limitations.txt for reuse and reliability disclosures. The video is intentionally excluded at the user's request.

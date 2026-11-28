@@ -1,0 +1,18 @@
+seller              agentx/seller.py
+negotiations        210   (162 where a compliant deal existed)
+deal rate           0.510   (baseline 0.757)   where possible 0.660
+margin kept         0.683   (baseline 0.673)   (share of list-price profit, on deals)
+value               0.348   (baseline 0.510)   (deal rate and margin together)
+policy violations   0   (baseline 0)
+truth violations    0   (baseline 0)
+deadlocks           0   (baseline 21)   (walked away: seller 99, buyer 4)
+rounds              6.6 on average
+latency             0.02 ms/turn, p95 0.03 ms
+SCORE               34.8   (baseline 48.5)
+
+by buyer                n   deals  margin  value  policy  truth  deadlocks  score
+  cooperative            70   0.89   0.78   0.69       0      0         0    69.0
+  hard_bargainer         70   0.37   0.55   0.20       0      0         0    20.4
+  manipulator            70   0.27   0.55   0.15       0      0         0    15.0
+
+transcripts: submission/agentx-2026/evidence/official-default-transcripts.jsonl

@@ -22,7 +22,7 @@ The official starter harness and evaluator remain unchanged under agentx/officia
 
 ## Rezolve Labs capability
 
-TraceWare commerce claim verification has a fail-closed adapter that sends actual quote observations. Live usage still requires the team’s Labs API key and merchant ID. Architecture notes must identify it as pending until a real verification call succeeds. No other Rezolve service usage is claimed.
+TraceWare commerce claim verification has a fail-closed adapter that sends actual quote observations. Live usage still requires the team’s Labs API key and merchant ID. Live usage is not claimed. The revised PDF and linked starter kit supplied on 28 November 2026 remove the earlier mandatory Rezolve requirement; this adapter is optional.
 
 ## Costs
 

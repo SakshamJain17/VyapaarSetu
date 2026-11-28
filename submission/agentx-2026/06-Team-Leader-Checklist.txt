@@ -1,0 +1,11 @@
+TEAM LEADER CHECKLIST - NOT AN ELIGIBILITY DECLARATION
+
+Deadline in the supplied PDF: 30 November 2026, 11:59 PM IST.
+Submit through the official Techfest competition portal using the registered Team Leader account.
+
+Prepared: abstract under 500 words; one-page architecture PDF; repository and demo links; public benchmark reports and full transcripts; agent card; provenance and cost/availability disclosures.
+Excluded by request: three-minute demo video. Add this to the same Google Drive folder before submitting.
+
+Team-controlled details still required: registered team name, Team ID, Team Leader name and member names. Verify every participant is an enrolled student at an Indian institution, age 18+, and team size is one to four. Do not use the historical BIz team.json as current team information.
+
+Confirm prior-code eligibility through the Techfest portal Doubt section. Confirm final website/model availability. Check that the Google Drive folder and its files are readable by judges using the portal's specified sharing instructions; a private folder alone is not submission-ready. Paste the folder link in Submission Link and submit from the Team Leader account. Keep the submission receipt. No portal registration, legal attestation or final submission has been performed by this package.

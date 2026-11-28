@@ -24,4 +24,4 @@ Local sessions persist to a JSON store with serialized changes, stock reservatio
 
 ## Rezolve
 
-The TraceWare commerce verification adapter records actual quote tool observations and verifies output before returning it. When configured, only PASS proceeds. BLOCK, WARN, REGENERATE, errors or unknown decisions terminate the turn safely. Without credentials, its status is not_configured and no claim of live Rezolve usage is made. Configure the team’s REZOLVE_API_KEY and REZOLVE_MERCHANT_ID and verify an actual call before competition submission.
+The TraceWare commerce verification adapter records actual quote tool observations and verifies output before returning it. When configured, only PASS proceeds. BLOCK, WARN, REGENERATE, errors or unknown decisions terminate the turn safely. Without credentials, its status is not_configured and no claim of live Rezolve usage is made. This integration is optional under the revised PDF and linked starter kit supplied on 28 November 2026.

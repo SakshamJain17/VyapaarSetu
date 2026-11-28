@@ -1,0 +1,22 @@
+VyapaarSetu | AgentX Challenge 2 | Architecture
+
+Flow
+Buyer JSON -> bounded LLM/tool loop -> deterministic offer validation -> grounded reply -> session update / settlement -> transcript.
+
+Reasoning and authority
+agentx/seller.py implements Seller(store, policy), start(id) and respond(message). The model can inspect products and policy, review bids, propose a concession, accept or walk away. At most four model calls fit within a 24-second model budget per turn. Model output is untrusted; failures use a labelled deterministic fallback.
+
+Policy and truth
+Every unit price must be at least max(cost / (1 - category margin), list price x (1 - maximum discount)), rounded to satisfy both exact arithmetic and the official harness; never above list. Quantities are positive integers within stock. Duplicate, nonfinite and malformed lines fail validation. Acceptance must match the validated basket. Buyer acceptance closes the exact last seller offer. Responses use checked data; no invented scarcity, pressure or extra fees. Unresolved negotiations end by turn ten.
+
+State and deployment
+The local Node service serializes session writes, reserves quoted inventory and settles once using revision and request-ID checks. The Vercel Python sandbox signs isolated session state; it is not a shared merchant ledger. Current hosted inference uses an authenticated temporary bridge to local Ollama (qwen2.5-coder:1.5b), so the computer and bridge must stay online. An always-on model service is required for independent availability.
+
+Evidence and limits
+Recorded public runs: deterministic 34.81, LLM 32.33, reference baseline 48.49; 210 cases each, zero policy/truthfulness violations or deadlocks. LLM: 98 deals, mean 283.6 ms/turn, maximum 4235.2 ms. Independent LLM buyers: six cases, four deals, no measured violations/deadlocks. Hidden results and broad LLM fairness remain unknown. Latest checks: 53 Node tests, 12 Python tests, static build passed.
+
+Cost, provenance and optional integration
+Local inference has no per-token API fee; hardware, electricity and hosting are excluded. Illustrative electricity: 50 W x 30 s / 3,600,000 x INR 10/kWh = INR 0.0042 per negotiation (assumptions, not measurements). Existing BIz foundation and official kit attribution are retained; prior-code eligibility requires confirmation. Optional TraceWare adapter is not live verified. The supplied revised PDF and linked kit do not require Rezolve Labs usage.
+
+Code and demo
+https://github.com/SakshamJain17/VyapaarSetu | https://vyapaarsetu-two.vercel.app/seller.html
