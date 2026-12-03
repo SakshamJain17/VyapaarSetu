@@ -16,8 +16,10 @@ Source: user-supplied AgentX.docx_2_compressed.pdf, pages 3-6. Challenge 2 is Se
 | Feasibility and cost | Model latency/usage exports, health probe, bounded tool calls and fallback | Temporary local bridge still depends on this computer |
 | Technical evidence | Hash-linked turn certificates and offline verifier | Hashes require a trusted head to resist complete rewriting |
 
-Verification: 53 Node tests and 20 Python tests passed. Additional property tests exercise 1,000 allocations and 300 adversarial conversations. Four extra seeds of 210 public negotiations (840 cases) have zero measured policy violations, truthfulness violations or deadlocks. This is a separate development check, not the organizer's hidden evaluation.
+Verification: 53 Node tests and 23 Python tests passed. Additional property tests exercise 1,000 allocations and 300 adversarial conversations. Four extra seeds of 210 public negotiations (840 cases) have zero measured policy violations, truthfulness violations or deadlocks. This is a separate development check, not the organizer's hidden evaluation.
 
 A 12-case local model smoke run recorded 84 LLM turns and two fallback turns with zero policy/truthfulness violations or deadlocks. Full updated evaluation reports are separate from the earlier submission evidence. Scores are not claimed to beat the reference baseline.
 
 This audit does not certify team eligibility, originality permission for BIz reuse, deadline acceptance or successful Techfest submission. Previously prepared Drive materials are preserved rather than silently replaced after the published deadline.
+
+Buyer prose is excluded from the commercial LLM prompt; structured requests, policy and numeric observations remain available. This provides a structural prompt-injection boundary and avoids sending identity claims in buyer prose to the pricing model. The model can still vary its tactical concession; full stochastic fairness is not established. Premature model walk-away proposals are rejected while negotiation time remains.

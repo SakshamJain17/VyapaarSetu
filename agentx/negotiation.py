@@ -14,7 +14,7 @@ def observe_bid(items, wanted, store):
         if not isinstance(line, dict):
             return None
         sku, qty, price = line.get('sku'), line.get('qty'), line.get('unit_price')
-        if sku not in wanted or sku in clean or qty != wanted[sku] or type(qty) is not int:
+        if not isinstance(sku, str) or sku not in wanted or sku in clean or qty != wanted[sku] or type(qty) is not int:
             return None
         if type(price) not in (int, float) or not math.isfinite(price) or not 0 < price <= store[sku]['price']:
             return None

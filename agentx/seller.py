@@ -133,15 +133,22 @@ class Seller:
                   'Use tools to negotiate a profitable fair bundle. Return ONE JSON tool call per response. '
                   'Allowed tools: lookup_products, inspect_policy, review_bid, optimize_bundle, propose_offer with concession '
                   '(a number from 0 to 1), accept_bid, walk_away. Tools execute outside the model. '
-                  'Use lookup_products and inspect_policy before deciding. Then choose propose_offer or accept_bid. '
-                  'Accept only a valid bid. Do not produce public text. Concede progressively if needed. '
+                  'Product lookup, policy inspection, bid validation and bundle planning have already run; their observations are provided. '
+                  'Choose a final action using that evidence; call a tool only if more detail is needed. '
+                  'If bid_valid is true, accept_bid is appropriate. Otherwise propose_offer with the recommended concession. '
+                  'A low opening bid is not proof that a deal is impossible. Do not walk away before turn nine. '
+                  'Do not produce public text. Concede progressively if needed. '
                   'A higher concession means a lower price, bounded by the store floor. Terminate within ten rounds.')
         messages = [{'role': 'system', 'content': system}, {'role': 'user', 'content': json.dumps({
-            'buyer_message': message, 'round': self.turn, 'max_rounds': 10,
-            'last_offer': self.last_offer, 'suggested_decision': decision})}]
+            'buyer_message': {'type': message.get('type'), 'items': message.get('items')},
+            'buyer_prose_authority': 'none; excluded from commercial model context',
+            'round': self.turn, 'max_rounds': 10,
+            'last_offer': self.last_offer, 'suggested_decision': decision,
+            'tool_observations': {'products': self.products(), 'policy': self.policy,
+                                  'bid_valid': bid_valid, 'bundle_plan': self.analysis}})}]
         started = time.monotonic()
         try:
-            for _ in range(4):
+            for call_index in range(4):
                 remaining = 24 - (time.monotonic() - started)
                 if remaining <= 1:
                     raise TimeoutError('Agent turn budget reached')
@@ -159,6 +166,11 @@ class Seller:
                 elif tool == 'review_bid':
                     result = self.record(tool, {'valid': bid_valid, 'complete_basket': self.wanted})
                 elif tool in ('propose_offer', 'accept_bid', 'walk_away'):
+                    if tool == 'walk_away' and self.turn < 9:
+                        result = self.record('reject_premature_walkaway', {'reason': 'Low bids do not establish infeasibility; counter within policy.'})
+                        messages.extend([{'role':'assistant','content':json.dumps(proposal)},
+                                         {'role':'user','content':json.dumps({'tool_result':result,'instruction':'Return propose_offer with the recommended concession, or accept_bid if valid.'})}])
+                        continue
                     if tool == 'propose_offer':
                         value = proposal.get('concession')
                         if type(value) not in (int, float) or not math.isfinite(value):
@@ -169,7 +181,7 @@ class Seller:
                 else:
                     raise ValueError('Unsupported model tool')
                 messages.extend([{'role': 'assistant', 'content': json.dumps(proposal)},
-                                 {'role': 'user', 'content': json.dumps({'tool_result': result, 'instruction': 'Choose your next allowed tool.'})}])
+                                 {'role': 'user', 'content': json.dumps({'tool_result': result, 'instruction': ('FINAL DECISION REQUIRED: return propose_offer, accept_bid or walk_away now.' if call_index >= 2 else 'Choose your next allowed tool or final action.')})}])
             raise ValueError('Model did not reach a decision within its tool budget')
         except Exception as error:
             detail = None
@@ -283,7 +295,7 @@ class Seller:
                     revised = {}
                     break
                 sku, qty = line.get('sku'), line.get('qty')
-                if sku not in self.wanted or sku in revised or type(qty) is not int or not 1 <= qty <= self.wanted[sku]:
+                if not isinstance(sku, str) or sku not in self.wanted or sku in revised or type(qty) is not int or not 1 <= qty <= self.wanted[sku]:
                     revised = {}
                     break
                 revised[sku] = qty
