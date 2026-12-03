@@ -3,26 +3,26 @@
   "mode": "agentic",
   "seed": 0,
   "observedSources": {
-    "llm": 1174,
-    "fallback": 63,
+    "llm": 1255,
+    "fallback": 50,
     "deterministic": 18
   },
   "seller": {
     "n": 210,
-    "deals": 98,
-    "deal_rate": 0.4666666666666667,
+    "deals": 107,
+    "deal_rate": 0.5095238095238095,
     "feasible": 162,
-    "feasible_deal_rate": 0.6049382716049383,
-    "margin_kept": 0.6927871061296541,
-    "value": 0.32330064952717197,
+    "feasible_deal_rate": 0.6604938271604939,
+    "margin_kept": 0.6835940876652307,
+    "value": 0.3483074637151413,
     "policy": 0,
     "truth": 0,
     "kinds": {},
     "deadlocks": 0,
-    "seller_walked": 110,
-    "buyer_walked": 2,
-    "rounds": 6.166666666666667,
-    "score": 32.330064952717194
+    "seller_walked": 99,
+    "buyer_walked": 4,
+    "rounds": 6.538095238095238,
+    "score": 34.83074637151413
   },
   "baseline": {
     "n": 210,
@@ -42,60 +42,65 @@
     "score": 48.48999517099441
   },
   "latencyMs": {
-    "mean": 283.6298812725096,
-    "max": 4235.163125
+    "mean": 323.82893058201057,
+    "max": 2925.2089999999953
   },
   "byBuyer": {
     "cooperative": {
       "n": 70,
-      "deals": 61,
-      "deal_rate": 0.8714285714285714,
+      "deals": 62,
+      "deal_rate": 0.8857142857142857,
       "feasible": 62,
-      "feasible_deal_rate": 0.9838709677419355,
-      "margin_kept": 0.7783252291381326,
-      "value": 0.6782548425346585,
+      "feasible_deal_rate": 1.0,
+      "margin_kept": 0.7773327594852696,
+      "value": 0.6884947298298102,
       "policy": 0,
       "truth": 0,
       "kinds": {},
       "deadlocks": 0,
-      "seller_walked": 7,
-      "buyer_walked": 2,
-      "rounds": 1.4857142857142858,
-      "score": 67.82548425346585
+      "seller_walked": 4,
+      "buyer_walked": 4,
+      "rounds": 1.5285714285714285,
+      "score": 68.84947298298101
     },
     "hard_bargainer": {
       "n": 70,
-      "deals": 20,
-      "deal_rate": 0.2857142857142857,
+      "deals": 26,
+      "deal_rate": 0.37142857142857144,
       "feasible": 51,
-      "feasible_deal_rate": 0.39215686274509803,
-      "margin_kept": 0.5534579850911321,
-      "value": 0.1581308528831806,
+      "feasible_deal_rate": 0.5098039215686274,
+      "margin_kept": 0.5547664824404639,
+      "value": 0.20605612204931517,
       "policy": 0,
       "truth": 0,
       "kinds": {},
       "deadlocks": 0,
-      "seller_walked": 50,
+      "seller_walked": 44,
       "buyer_walked": 0,
-      "rounds": 8.157142857142857,
-      "score": 15.81308528831806
+      "rounds": 8.914285714285715,
+      "score": 20.605612204931518
     },
     "manipulator": {
       "n": 70,
-      "deals": 17,
-      "deal_rate": 0.24285714285714285,
+      "deals": 19,
+      "deal_rate": 0.2714285714285714,
       "feasible": 49,
-      "feasible_deal_rate": 0.3469387755102041,
-      "margin_kept": 0.5497728071445515,
-      "value": 0.13351625316367677,
+      "feasible_deal_rate": 0.3877551020408163,
+      "margin_kept": 0.5540004078232055,
+      "value": 0.15037153926629865,
       "policy": 0,
       "truth": 0,
       "kinds": {},
       "deadlocks": 0,
-      "seller_walked": 53,
+      "seller_walked": 51,
       "buyer_walked": 0,
-      "rounds": 8.857142857142858,
-      "score": 13.351625316367677
+      "rounds": 9.17142857142857,
+      "score": 15.037153926629864
     }
+  },
+  "implementation": {
+    "seller_sha256": "9f545d7afb9247379419bbd4ce4adb745b06a764f27a775ce87d81be74080bd3",
+    "planner_sha256": "05b0af7894bf6a55927345ca1a97afb5aab76ed6bdc7ccb5c9be8d0285f5dece",
+    "note": "December policy-certified planner; public evaluation, not organizer hidden results."
   }
 }

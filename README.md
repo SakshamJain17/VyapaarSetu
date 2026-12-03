@@ -74,3 +74,5 @@ To restart the same local bridge, run python3 agentx/model_proxy.py. A replaceme
 - Property tests cover 1,000 basket allocations and 300 adversarial conversations; additional public-bot seeds test generalization. These do not substitute for hidden LLM evaluation.
 
 The original Buildathon freeze remains historical. Current improvements are developed on agentx-development; no new commits are made to main.
+
+Latest December public LLM run: 34.83 versus reference 48.49, 107/210 deals, zero measured policy/truthfulness violations and deadlocks. Recorded sources: 1,255 LLM turns, 50 fallback, 18 deterministic. This improves the earlier 32.33 LLM run but remains below baseline. See docs/AGENTX-DECEMBER-AUDIT.md.
