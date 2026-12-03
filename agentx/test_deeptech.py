@@ -96,6 +96,11 @@ class DeepTechTests(unittest.TestCase):
         entry['certificate']['lines'][0]['unit_price']=1
         entry['hash']=digest({k:v for k,v in entry.items() if k!='hash'})
         self.assertFalse(verify_session(bad)['valid'])
+        empty=copy.deepcopy(session);entry=empty['engine']['audit_chain'][0]
+        entry['certificate']['lines']=[];entry['response']['items']=[]
+        entry['hash']=digest({k:v for k,v in entry.items() if k!='hash'})
+        self.assertFalse(verify_session(empty)['valid'])
+        self.assertFalse(verify_session({'engine':{'audit_chain':[{}]}})['valid'])
 
     def test_model_receives_numeric_protocol_without_buyer_identity_prose(self):
         seller=Seller(self.store,self.policy);seller.use_llm=True

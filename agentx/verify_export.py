@@ -13,7 +13,7 @@ from harness import load_store, load_policy
 from seller import valid_lines, money_floor
 
 
-def verify_session(session, expected_head=None):
+def _verify_session(session, expected_head=None):
     chain = (session.get('engine') or {}).get('audit_chain', [])
     if not chain or not verify_chain(chain):
         return {'valid': False, 'reason': 'Missing or modified decision chain.'}
@@ -30,6 +30,8 @@ def verify_session(session, expected_head=None):
             if sku not in store or line['floor'] != money_floor(store[sku],policy) or line['list'] != store[sku]['price'] or not 0 <= line['stock'] <= store[sku]['stock'] or line['quantity'] > line['stock']:
                 return {'valid': False, 'reason': 'Certificate does not match catalogue policy.'}
             lines.append({'sku':sku,'qty':line['quantity'],'unit_price':line['unit_price']})
+        if entry['response']['type'] in ('offer','accept') and not lines:
+            return {'valid': False, 'reason': 'A priced response needs certified lines.'}
         if lines and not valid_lines(lines,store,policy):
             return {'valid': False, 'reason': 'Policy violation in certificate.'}
         if entry['response']['type']=='offer' and entry['response'].get('items') != lines:
@@ -37,6 +39,13 @@ def verify_session(session, expected_head=None):
     return {'valid':True,'turns':len(chain),'head':chain[-1]['hash'],
             'authenticated':False,'trusted_head_matched':bool(expected_head),
             'scope':'Policy and hash integrity; not a server signature or hidden benchmark result.'}
+
+
+def verify_session(session, expected_head=None):
+    try:
+        return _verify_session(session, expected_head)
+    except (KeyError, TypeError, ValueError, AttributeError, ZeroDivisionError):
+        return {'valid': False, 'reason': 'Malformed exported evidence.'}
 
 
 if __name__=='__main__':
