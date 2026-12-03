@@ -13,9 +13,10 @@ test('shared stock reservations, settlement and retries survive restart', async 
   const catalogue = await service.catalogue();
   const product = catalogue.products.find(p=>p.stock===1 && p.floor<=p.price);
   const first = await service.create({mode:'deterministic',buyer:'manual',items:[{sku:product.sku,qty:1}]});
+  const second = await service.create({mode:'deterministic',buyer:'manual',items:[{sku:product.sku,qty:1}]});
   const offer = await service.turn({id:first.id,revision:0,requestId:'first-offer',message:{type:'request',items:[{sku:product.sku,qty:1,unit_price:1}]}});
   assert.equal(offer.engine.last_offer[0].qty,1);
-  const second = await service.create({mode:'deterministic',buyer:'manual',items:[{sku:product.sku,qty:1}]});
+  await assert.rejects(service.create({mode:'deterministic',buyer:'manual',items:[{sku:product.sku,qty:1}]}),/available stock/);
   const blocked = await service.turn({id:second.id,revision:0,requestId:'blocked-offer',message:{type:'request',items:[{sku:product.sku,qty:1,unit_price:1}]}});
   assert.equal(blocked.status,'walked');
   const payload = {id:first.id,revision:offer.revision,requestId:'settlement-once',message:{type:'accept',items:[{sku:product.sku,qty:900,unit_price:1}]}};

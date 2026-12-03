@@ -27,3 +27,11 @@ TraceWare commerce claim verification has a fail-closed adapter that sends actua
 ## Costs
 
 Model token counts and turn latency are recorded. Ollama uses local resources. Cloud spending depends on the selected provider’s current rates and observed token counts. No unsupported fixed rupee cost is asserted.
+
+## December hardening
+
+The bundle planner observes only well-formed numeric bids matching the active basket. It never reads hidden buyer scenarios or treats a stated budget as truth. Integral budget allocation respects every line's policy floor, quantity and previous quoted ceiling. Resizing a basket resets aggregate observations. Model concession choices are constrained to a narrow tactical range around the planner's recommendation; every response still passes the monetary validator.
+
+Every turn now exports a policy certificate with catalogue/policy hashes and explicit line constraints. Decision records form a hash-linked chain. `python3 agentx/verify_export.py session.json --expected-head HASH` checks chain integrity and policy compliance. A separately trusted head is needed to detect complete replacement; the hash chain is not an organizer attestation or digital signature. The hosted session HMAC is a separate integrity mechanism. Hosted stateless sessions remain forkable demonstration cases, not a globally durable order ledger.
+
+The arena now performs a bounded model reachability check and labels actual turn sources. Reachability does not guarantee the model will produce a valid decision. Malformed model output and timeouts still lead to labelled fallback. The authenticated local bridge and temporary tunnel remain availability dependencies; this is not independent always-on hosting.

@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'agentx'))
 from bridge import main as execute
 from seller import valid_lines, GATEWAY_TOKEN
+from health import model_health
 
 
 def encode_state(session):
@@ -70,8 +71,8 @@ def act(body):
             raise ValueError('Choose one to ten products.')
         seen = set()
         for item in items:
-            if not isinstance(item, dict) or item.get('sku') not in products or item['sku'] in seen or type(item.get('qty')) is not int or not 1 <= item['qty'] <= 10000:
-                raise ValueError('Invalid or duplicate product quantity.')
+            if not isinstance(item, dict) or item.get('sku') not in products or item['sku'] in seen or type(item.get('qty')) is not int or not 1 <= item['qty'] <= products[item['sku']]['stock']:
+                raise ValueError('Choose unique in-stock products with quantities within available stock.')
             seen.add(item['sku'])
         session = {'id': str(uuid4()), 'mode': mode, 'buyer': buyer, 'items': items, 'status': 'active',
                    'revision': 0, 'transcript': [], 'engine': None, 'profit': 0, 'requests': {}}
@@ -139,7 +140,7 @@ class handler(BaseHTTPRequestHandler):
         self.wfile.write(raw)
 
     def do_GET(self):
-        self.respond(200, catalogue())
+        self.respond(200, model_health() if self.path.split('?', 1)[-1] == 'health=1' else catalogue())
 
     def do_POST(self):
         identity = GATEWAY_TOKEN.set(self.headers.get('x-vercel-oidc-token'))

@@ -98,6 +98,8 @@ export async function createNegotiations({root = process.cwd(), file = resolve(r
       for (const line of input.items) {
         demand(catalogue.products.some(p => p.sku === line.sku) && !ids.has(line.sku), 'Unknown or duplicate product.');
         demand(Number.isSafeInteger(line.qty) && line.qty > 0 && line.qty <= 10000, 'Use positive whole quantities.');
+        const blocked = reserved(state);
+        demand(line.qty <= Math.max(0, state.remaining[line.sku] - (blocked[line.sku] || 0)), 'Requested quantity exceeds available stock.');
         ids.add(line.sku);
       }
       const next = structuredClone(state);

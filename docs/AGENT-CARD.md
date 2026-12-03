@@ -25,3 +25,7 @@ Local sessions persist to a JSON store with serialized changes, stock reservatio
 ## Rezolve
 
 The TraceWare commerce verification adapter records actual quote tool observations and verifies output before returning it. When configured, only PASS proceeds. BLOCK, WARN, REGENERATE, errors or unknown decisions terminate the turn safely. Without credentials, its status is not_configured and no claim of live Rezolve usage is made. This integration is optional under the revised PDF and linked starter kit supplied on 28 November 2026.
+
+## Inspectable negotiation evidence
+
+The planner can redistribute a complete observed basket budget into integral per-unit prices when each line still satisfies policy. Price and quantity arithmetic remains outside the LLM. It does not know a buyer's true private budget or promise optimal concessions. Quotes, acceptances and walk-aways are recorded in a hash-linked decision trail with reproducible policy certificates. Exported sessions can be checked using agentx/verify_export.py. Hash integrity is meaningful relative to a trusted chain head; it does not prove external authenticity.

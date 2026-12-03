@@ -32,6 +32,19 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
+    def do_GET(self):
+        if self.path != '/health':
+            return self.send_json(404, {'error': 'Unsupported route'})
+        if not hmac.compare_digest(self.headers.get('Authorization', ''), 'Bearer ' + TOKEN):
+            return self.send_json(401, {'error': 'Unauthorized'})
+        try:
+            with urllib.request.urlopen('http://127.0.0.1:11434/api/tags', timeout=2) as result:
+                models = json.load(result).get('models', [])
+            ready = any(m.get('name') == MODEL for m in models)
+            return self.send_json(200, {'available': ready})
+        except Exception:
+            return self.send_json(200, {'available': False})
+
     def do_POST(self):
         if self.path != '/api/chat':
             return self.send_json(404, {'error': 'Unsupported route'})

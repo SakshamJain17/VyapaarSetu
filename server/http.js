@@ -2,7 +2,7 @@ import http from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {resolve,extname,dirname} from 'node:path';
 import {createStore} from './store.js';
-import {createNegotiations} from './negotiations.js';
+import {createNegotiations,runBridge} from './negotiations.js';
 import {answer,importInventory,check} from './inventory.js';
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.csv':'text/csv; charset=utf-8','.json':'application/json; charset=utf-8'};
 export async function createApp({root=process.cwd(),dataFile=resolve(root,'.data/inventory.json'),intervalMs=60000}={}){
@@ -18,6 +18,7 @@ export async function createApp({root=process.cwd(),dataFile=resolve(root,'.data
    if(req.method==='GET'&&path==='/api/negotiations/export')return json(200,await negotiations.export());
    if(req.method==='GET'&&path==='/api/state')return json(200,await store.read());
    if(req.method==='GET'&&path==='/api/backup')return json(200,await store.backup());
+   if(req.method==='GET'&&path==='/api/negotiations/health')return json(200,await runBridge({operation:'health'}));
    if(req.method==='GET'&&path==='/api/status')return json(200,{available:Boolean(process.env.INCEPTION_API_KEY),model:'mercury-2.5'});
    if(req.method==='POST'&&path.startsWith('/api/')){
     check(req.headers['content-type']?.startsWith('application/json'),'Use application/json.',415);

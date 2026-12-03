@@ -9,12 +9,15 @@ from harness import load_store, load_policy
 from seller import Seller, money_floor
 from buyers import BUYERS, make_scenarios
 from agentic_buyers import AgenticBuyer
+from health import model_health
 import random
 
 
 def main(payload):
     store, policy = load_store(), load_policy()
     operation = payload.get('operation', 'catalogue')
+    if operation == 'health':
+        return model_health()
     if operation == 'catalogue':
         return {'products': [dict(row, floor=money_floor(row, policy)) for row in store.values()], 'policy': policy}
     if operation in ('buyer_start', 'buyer_step'):

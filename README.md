@@ -64,3 +64,13 @@ Read docs/AGENTX-REQUIREMENTS.md, docs/AGENT-CARD.md and docs/ARCHITECTURE.md. I
 The current hosted demo routes model requests through a temporary Cloudflare tunnel to a loopback-only, bearer-authenticated Ollama bridge. The bridge allows only bounded chat requests to the configured model. It exposes no inventory routes or arbitrary Ollama management endpoints. Unauthenticated requests return 401. The bridge token lives in an ignored .data file and the Vercel encrypted environment. No token is committed.
 
 To restart the same local bridge, run python3 agentx/model_proxy.py. A replacement quick tunnel receives a new hostname, which must be updated in the Vercel OLLAMA_URL setting. For independent always-on hosting, configure cloud model access or host the model bridge on an always-on server. The current temporary bridge is an explicit demo dependency.
+
+## Advanced negotiation evidence
+
+- Numeric bid-history observations and integral bundle budget allocation, bounded by policy and previous quotes.
+- Per-turn policy certificates and hash-linked decision records, exported with the session.
+- Offline verification: `python3 agentx/verify_export.py session.json --expected-head HASH`. Without a trusted head this checks integrity, not authenticity.
+- A real model-connection probe, clear fallback labels, and strict stock checks at session creation.
+- Property tests cover 1,000 basket allocations and 300 adversarial conversations; additional public-bot seeds test generalization. These do not substitute for hidden LLM evaluation.
+
+The original Buildathon freeze remains historical. Current improvements are developed on agentx-development; no new commits are made to main.
